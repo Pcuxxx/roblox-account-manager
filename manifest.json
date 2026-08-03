@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "Roblox Account Manager",
+  "version": "2.1.2",
+  "description": "Надёжное сохранение и переключение нескольких аккаунтов Roblox с проверкой сессий, поиском, резервными копиями и синхронизацией.",
+  "permissions": [
+    "cookies",
+    "storage",
+    "tabs",
+    "contextMenus"
+  ],
+  "host_permissions": [
+    "*://*.roblox.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Аккаунты Roblox",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+R"
+      },
+      "description": "Открыть быстрое переключение аккаунтов"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

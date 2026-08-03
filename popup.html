@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="popup.css" />
+  <title>Аккаунты Roblox</title>
+</head>
+<body>
+  <header class="header">
+    <span>Аккаунты Roblox</span>
+    <button type="button" class="icon-btn" id="settingsBtn" title="Настройки" aria-label="Настройки"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.4a3.6 3.6 0 1 0 0 7.2 3.6 3.6 0 0 0 0-7.2Zm8 3.6-.1-1.2 2-1.5-2-3.4-2.4 1a8.7 8.7 0 0 0-2-1.2L15.2 3h-4l-.4 2.7a8.7 8.7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.5L6.3 12l.1 1.2-2 1.5 2 3.4 2.4-1a8.7 8.7 0 0 0 2 1.2l.4 2.7h4l.4-2.7a8.7 8.7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.5.1-1.2Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+  </header>
+
+  <div class="settings-panel" id="settingsPanel" hidden>
+    <label class="switch-row" for="syncToggle">
+      <span class="switch-label">
+        Синхронизировать между устройствами
+        <span class="switch-hint">Через профиль браузера, список разбивается на части</span>
+      </span>
+      <span class="switch">
+        <input type="checkbox" id="syncToggle" />
+        <span class="slider"></span>
+      </span>
+    </label>
+  </div>
+
+  <section class="current-block">
+    <div id="currentCard"></div>
+    <div class="current-actions" id="currentActions"></div>
+    <div class="launch-bar">
+      <input id="placeInput" class="search" type="text" inputmode="numeric" placeholder="Ссылка на игру или Place ID" />
+      <button type="button" class="tool-btn launch-btn" id="launchActiveBtn" title="Запустить текущим аккаунтом" aria-label="Запустить текущим аккаунтом"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 5 7 5-7 5V5Z" fill="currentColor"/></svg></button>
+    </div>
+  </section>
+
+  <div class="sep"></div>
+
+  <div class="list-head">
+    <span>Сохранённые</span>
+    <span id="count"></span>
+  </div>
+
+  <div class="toolbar">
+    <input id="searchInput" class="search" type="search" placeholder="Поиск аккаунта" autocomplete="off" />
+    <button type="button" class="tool-btn" id="exportBtn" title="Экспорт резервной копии" aria-label="Экспорт резервной копии"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v9m0 0 3-3m-3 3L7 9M4 14v2h12v-2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button type="button" class="tool-btn" id="importBtn" title="Импорт резервной копии" aria-label="Импорт резервной копии"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 13V4m0 0 3 3m-3-3L7 7M4 14v2h12v-2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <input id="importFile" type="file" accept="application/json,.json" hidden />
+  </div>
+
+  <section class="list" id="list"></section>
+
+  <div class="modal-backdrop" id="accountModal" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <strong id="modalTitle">Аккаунт</strong>
+        <button type="button" class="icon-btn" id="modalCloseBtn" aria-label="Закрыть"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 6 8 8m0-8-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+      </div>
+      <div class="modal-tabs">
+        <button type="button" class="modal-tab active" data-tab="editor">Редактор</button>
+        <button type="button" class="modal-tab" data-tab="diagnostics">Диагностика</button>
+      </div>
+      <div id="editorTab" class="modal-body">
+        <label class="field">Псевдоним<input id="aliasInput" maxlength="40" placeholder="Например: Основной" /></label>
+        <label class="field">Группа<input id="groupInput" maxlength="40" placeholder="Фарм, трейд, тесты…" /></label>
+        <label class="field">Заметка<textarea id="noteInput" maxlength="300" rows="3"></textarea></label>
+        <label class="field">Игра по умолчанию<input id="defaultPlaceInput" placeholder="Ссылка или Place ID" /></label>
+        <label class="check-row"><input id="favoriteInput" type="checkbox" /> Закрепить в быстрых аккаунтах</label>
+        <button type="button" class="btn btn-primary" id="saveAccountBtn">Сохранить изменения</button>
+      </div>
+      <div id="diagnosticsTab" class="modal-body" hidden>
+        <div id="diagnosticsContent" class="diagnostics"></div>
+        <button type="button" class="btn btn-primary" id="checkAccountBtn">Проверить сессию</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
